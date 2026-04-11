@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+
+<head>
+	<title>Personality Quiz</title>
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+  <style>
+    .gradient {
+      background: linear-gradient(to right, #ff00ea, #ff7300, #feff00);
+      -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent
+    }
+
+    .brown {
+
+      background: #8D6E63;
+      -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent
+ 
+
+    }
+  </style> 
+
+	</script>
+</head>
+
+<body>
+  <center>
+
+	<header>
+		<h1>Are you a <span class= "brown" >Minimalist</span> </span>or an <span class= "gradient">Maximalist</span>?</h1>
+		<p>Try out this quiz, and find out if you are a <span class ="brown" >Minimalist,</span>or a <span class = "gradient" >Maximalist</span> based on your choices on these random things! Choose an option from each group below to get you results! Make sure to be honest!</p>
+	</header>
+
+	<main>
+
+		<h2>Which drink do you choose?</h2>
+		<div class="question">
+
+			<div class="answer-choice">
+				<img src="ic.jpg" width="200">
+        <br>
+        <button id="q1a1">Iced Latte with whipped cream</button>
+      </div>
+
+      <div class="answer-choice">
+        <img src= "esp.jpg" width="500">
+        <br>
+        <button id="q1a2">Straight Espresso</button>
+      </div>
+
+    </div> 
+    
+    <h2>Which room do you choose?</h2>
+    <div class="question">
+
+      <div class="answer-choice">
+        <img src="max.jpg" width="300">
+        <br>
+        <button id="q2a1">This room...</button>
+      </div>
+
+      <div class="answer-choice">
+        <img src="min.jpg" width="500">
+        <br>
+        <button id="q2a2">Or this room?</button>
+      </div>
+
+    </div> 
+    
+    <h2>Which pet do you choose?</h2>
+    <div class="question">
+
+      <div class="answer-choice">
+        <img src="dog.jpg" width="300">
+        <br>
+        <button id="q3a1">This dog</button>
+      </div>
+
+      <div class="answer-choice">
+        <img src="chepet.jpg" width="200">
+        <br>
+        <button id="q3a2">This cheetah</button>
+      </div>
+
+    </div> 
+    
+    <h2 id="result">Your result is...</h2>
+    
+    
+<button id="restart">Restart</button>
+  </main>
+
+  <script>
+      let score = 0;
+      let count = 0;
+
+      const resultElement = document.getElementById("result");
+      window.onload = function() {
+        const buttons = [
+          document.getElementById("q1a1"),
+          document.getElementById("q1a2"),
+          document.getElementById("q2a1"),
+          document.getElementById("q2a2"),
+          document.getElementById("q3a1"),
+          document.getElementById("q3a2")
+        ];
+        buttons.forEach((btn) => {
+          if (btn) { 
+            btn.addEventListener("click", function() {
+              if (btn.id === "q1a1" || btn.id === "q2a1" || btn.id === "q3a2") {
+                score++;
+              } else {
+                score--;
+              }
+              count++;
+              btn.disabled=true;
+              btn.style.opacity ="0.5";
+
+              if (count === 3){
+              if (score > 0) {
+                resultElement.innerHTML = "You are a Maximalist!";
+              } else {
+                resultElement.innerHTML = "You are a Minimalist!";
+              }
+              }
+            });
+          }
+        });
+        document.getElementById("restart").addEventListener("click", () => {
+          location.reload();
+        });
+      };
+
+
+
+</script>
+  </center>
+  </body>
+</html>
